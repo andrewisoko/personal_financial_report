@@ -146,7 +146,7 @@ GROUP BY month_payment_period,category_id
 ORDER BY month_payment_period
 
 
--- 10. TOTAL SPENT ON ESSENTIALS AND EXTRAS
+-- 10. TOTAL SPENT ON ESSENTIALS AND EXTRAS PER MONTH
 
 SELECT
 	month_payment_period,
