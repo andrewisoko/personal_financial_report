@@ -137,13 +137,14 @@ ORDER BY tot_saved DESC
 -- 9.TOT MONTHLY AMOUNT SPENT PER CATEGORY
     
 SELECT
-month_payment_period,
-category_id,
-SUM(amount)::numeric AS tot_amount
-FROM transaction_facts
-WHERE money_in = False
-GROUP BY month_payment_period,category_id
-ORDER BY month_payment_period
+t.month_payment_period,
+c.name AS category,
+ROUND(SUM(amount::numeric) FILTER( WHERE money_in = False),2) AS amount_spent
+FROM transaction_facts t
+JOIN category_dim c ON t.category_id = c.id
+WHERE c.id NOT LIKE '%income%'
+GROUP BY c.name,t.month_payment_period
+ORDER BY t.month_payment_period
 
 
 -- 10. TOTAL SPENT ON ESSENTIALS AND EXTRAS PER MONTH

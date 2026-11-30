@@ -7,8 +7,8 @@
 
 SELECT 
     year,
-    ROUND((27476.80 * 1.30),2) AS target_increase,
-	ROUND((27476.80 * 1.30),2) - 27476.80 AS  target_rev_increase
+    ROUND((25759.50 * 1.30),2) AS target_rev_increase,
+	ROUND((25759.50 * 1.30),2) - 27476.80 AS  target_amount
     FROM date_dim
 	WHERE year = '2026' --2027*
 GROUP BY year 
