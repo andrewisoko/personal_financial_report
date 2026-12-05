@@ -8,7 +8,7 @@
 SELECT 
     year,
     ROUND((25759.50 * 1.30),2) AS target_rev_increase,
-	ROUND((25759.50 * 1.30),2) - 27476.80 AS  target_amount
+	ROUND((25759.50 * 1.30),2) - 25759.50 AS  target_amount
     FROM date_dim
 	WHERE year = '2026' --2027*
 GROUP BY year 
@@ -16,23 +16,33 @@ GROUP BY year
 
 -- 2. TARGET EXPENSES
 
+
+SELECT 
+	month_payment_period,
+	SUM(amount) FILTER(
+		WHERE money_in = False
+		AND category_id LIKE ANY(ARRAY['%electricity%','%rent%','%tax%',
+		'%food%','%water%'
+		]))::numeric * 1.35  AS target_expenses
+FROM transaction_facts
+GROUP BY month_payment_period
+
+
+-- 3. TARGET SAVED
+
+
 WITH yearly_saved AS(
     SELECT
-	SUM(amount) FILTER(
+	ROUND((25759.50 * 1.30),2) AS target_income,
+	ROUND(SUM(amount::numeric) FILTER(
 		WHERE money_in = False
 		AND category_id LIKE ANY(ARRAY['%electricity%','%rent%','%tax%',
 		'%food%','%water%'
-		]))::numeric AS tot_spent_essentials,
-	SUM(amount) FILTER(
-		WHERE money_in = False
-		AND category_id LIKE ANY(ARRAY['%electricity%','%rent%','%tax%',
-		'%food%','%water%'
-		]))::numeric * 0.70  AS target_saved
+		])) * 1.35,2)  AS target_expenses
 FROM transaction_facts
 )
 SELECT 
-    ROUND(target_saved,2) AS target_saved,
-    ROUND((tot_spent_essentials - target_saved),2) AS saved_amount
+    ROUND(target_income - target_expenses,2) AS target_saved
 FROM yearly_saved
 
 
