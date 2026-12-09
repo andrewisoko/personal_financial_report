@@ -150,8 +150,7 @@ class ValidateHistory:
             if "bcl" in category[index]:
                 data_transactions[month].append({money_in[index]:amounts[index]})
         
-        data_transactions.pop("December 2025")  
-        
+         
         for month_name, data in data_transactions.items():
             for obj in data:
                     try:

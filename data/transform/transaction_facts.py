@@ -397,8 +397,13 @@ class Transaction:
          
                 
         all_frames = [bcl_xlsx_df,monzo_xlsx_df,wise_xlsx_df]
+        transactions_df = (
+            pd.concat(all_frames, ignore_index=True)
+            .drop_duplicates()
+            .query("month_payment_period != 'December 2025'")
+        )
         
-        return pd.concat(all_frames).drop_duplicates()
+        return transactions_df
       
       
      
