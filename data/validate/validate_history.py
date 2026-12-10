@@ -160,7 +160,8 @@ class ValidateHistory:
                         transactions_updates.append(transactions_updates[-1] - obj[False])
             month_end_balances.append(float(f"{transactions_updates[-1]:.2f}"))
                
-         
+        print(month_end_balances)
+        print(expected_balances_per_month)
         assert month_end_balances == expected_balances_per_month
         
     # 3. money In money out validation
