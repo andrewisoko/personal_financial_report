@@ -73,11 +73,19 @@ def history_df_to_sql():
         last_date_id = pd.read_sql("SELECT * FROM public.transaction_facts ORDER BY date_id DESC LIMIT 1;", con=engine).iloc[0,9] 
         if not history_transactions.iloc[0, 9] == last_date_id:
             
-            transaction_facts = pd.read_sql("SELECT * FROM public.transaction_facts",con=engine)
+            compare_cols = [col for col in history_transactions.columns if col != "id"] # without id columns which contains unique identifiers for each rows
             
+            cols_sql = ", ".join(compare_cols)
+            
+            transaction_facts = pd.read_sql(
+                f"SELECT {cols_sql} FROM public.transaction_facts", 
+                con=engine
+            )   
+                            
             new_rows = (
                 history_transactions.merge(
-                    transaction_facts, 
+                    transaction_facts,
+                    on=compare_cols, # filtering column id out without strip it away from the dataframe
                     how="left", 
                     indicator=True
                 )
@@ -85,12 +93,14 @@ def history_df_to_sql():
                 .drop(columns="_merge")
             )
             
+ 
             new_rows.to_sql(
             name='transaction_facts',
             con=engine,
             if_exists='append',
             index=False
         )
+        
     elif validate_data.transaction_facts_validate(history_transactions) == True:
         history_transactions.to_sql(
             name='transaction_facts',
