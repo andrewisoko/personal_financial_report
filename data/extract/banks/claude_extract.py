@@ -77,11 +77,12 @@ class Claude_Agent:
                     9. Once succeeded update on module's object on file path: /personal_financial_report/blc_balances.py with 
                     the barclays balance number found in the same row as the highest number on the money_in column.
                     key equivalent to the latter month on the worksheet name and value equal to the balance number.
-                    Lastly end balance of last month worksheet as value and last month of the worksheet as key.
+                    Lastly if multiple month on pdf file end balance of last month worksheet as value and last month of the worksheet as key.
                     Overwrite last month end balance value whenever highest amount on money In column is present on next update pdf file.
                     
+                    10. create object BCL_BALANCES_[YEAR] with balances on file path: /personal_financial_report/blc_balances.py whenever a new year is presend in PDF file
 
-                    10. At the end, report:
+                    11. At the end, report:
                     - number of PDFs processed
                     - number of transactions extracted
                     - Excel file path
