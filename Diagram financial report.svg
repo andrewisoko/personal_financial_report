@@ -1,0 +1,46 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="Page-1" id="8qfEjXO9WBbby3P18kRy">
+    <mxGraphModel dx="772" dy="501" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="F85W4TWzblMwHZqHYwTk-6" parent="1" style="swimlane;whiteSpace=wrap;html=1;" value="Outlook" vertex="1">
+          <mxGeometry height="150" width="140" x="160" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="F85W4TWzblMwHZqHYwTk-8" parent="F85W4TWzblMwHZqHYwTk-6" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;" value="pdf&lt;br&gt;files" vertex="1">
+          <mxGeometry height="100" width="80" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="F85W4TWzblMwHZqHYwTk-17" edge="1" parent="1" source="F85W4TWzblMwHZqHYwTk-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.089;exitY=0.526;exitDx=0;exitDy=0;exitPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="310" y="88" />
+              <mxPoint x="310" y="88" />
+            </Array>
+            <mxPoint x="300" y="88" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F85W4TWzblMwHZqHYwTk-18" connectable="0" parent="F85W4TWzblMwHZqHYwTk-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="python&lt;br&gt;script&lt;br&gt;extact&lt;br&gt;file" vertex="1">
+          <mxGeometry relative="1" x="-0.0468" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F85W4TWzblMwHZqHYwTk-10" parent="1" style="shape=mxgraph.networks2.icon;aspect=fixed;fillColor=#EDEDED;strokeColor=#000000;gradientColor=#5B6163;network2IconShadow=1;network2bgFillColor=none;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;network2Icon=mxgraph.networks2.laptop;network2IconW=1;network2IconH=0.5734;" value="" vertex="1">
+          <mxGeometry height="94.4" width="164.64" x="460" y="37.8" as="geometry" />
+        </mxCell>
+        <mxCell id="F85W4TWzblMwHZqHYwTk-12" edge="1" parent="1" source="F85W4TWzblMwHZqHYwTk-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="85" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F85W4TWzblMwHZqHYwTk-13" connectable="0" parent="F85W4TWzblMwHZqHYwTk-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=13;" value="pdfs" vertex="1">
+          <mxGeometry relative="1" x="-0.2222" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="F85W4TWzblMwHZqHYwTk-11" parent="1" style="html=1;verticalLabelPosition=bottom;align=center;labelBackgroundColor=#ffffff;verticalAlign=top;strokeWidth=2;strokeColor=light-dark(#0d0d0d, #32a0ff);shadow=0;dashed=0;shape=mxgraph.ios7.icons.smartphone;" value="mobile" vertex="1">
+          <mxGeometry height="110" width="58" x="30" y="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

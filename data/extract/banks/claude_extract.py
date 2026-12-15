@@ -31,7 +31,7 @@ class Claude_Agent:
                     You are working inside the project directory.
 
                     INPUT DIRECTORY:
-                    data/banks_doc_to_excel/banks/bank_statements/{bank_name}
+                    data/banks_doc_to_excel/banks/bank_statements
 
                     OUTPUT DIRECTORY:
                     data/banks_doc_to_excel/extract/{bank_name}_excel/
@@ -40,7 +40,7 @@ class Claude_Agent:
                     
                     1. Find every PDF in the input directory.
                     
-                    2. Extract the table from every PDF.
+                    2. Extract the table from every PDF and add it to the apropriate excel workbooks found on file path: data/banks_doc_to_excel/extract/ based on the bank names.
                     
                     3. The required columns are:
                     
@@ -88,6 +88,9 @@ class Claude_Agent:
                     - Excel file path
                     - worksheets created
                     - any errors encountered
+                    
+                    12.Finally:
+                    - delete pdf files from file path: data/banks_doc_to_excel/banks/bank_statements
             """
         
             async for message in query(prompt= CLAUDE_DEF_PROMPT,options=options):
