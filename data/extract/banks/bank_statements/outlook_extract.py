@@ -20,12 +20,21 @@ class Outlook:
         statement_folder = outlook.Folders[target_account].Folders["Statements"]
         
         for msg in statement_folder.Items:
-            if msg.Class == 43 and msg.Attachments.Count > 0:
+            if msg.Class == 43 and msg.Attachments.Count == 3:
                 for attachment in msg.Attachments:
                     file_path = os.path.join(save_dir, attachment.FileName)
                     attachment.SaveAsFile(file_path)
                     print(f"Saved: {attachment.FileName}")
+                return "Current month"
+            
+            elif msg.Class == 43 and msg.Attachments.Count > 3:
+                for attachment in msg.Attachments:
+                    file_path = os.path.join(save_dir, attachment.FileName)
+                    attachment.SaveAsFile(file_path)
+                    print(f"Saved: {attachment.FileName}")
+                return "History"
+       
 
                 
-outlook = Outlook()
-print(outlook.get_statements())
+# outlook = Outlook()
+# print(outlook.get_statements())
