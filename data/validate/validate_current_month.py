@@ -9,7 +9,10 @@ class Validate_Current_Month:
     
     def __init__(self):
         pass
-    
+
+    def df_converter(self,dataframe):
+        return dataframe.to_dict(orient='list')
+
     def date_dim_validate(self,dates_dataframe):
         
         df_dict = self.df_converter(dates_dataframe)

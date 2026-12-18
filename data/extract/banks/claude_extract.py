@@ -1,4 +1,3 @@
-import asyncio
 from claude_agent_sdk import query,ClaudeAgentOptions
 from pathlib import Path
 import os
@@ -96,8 +95,4 @@ class Claude_Agent:
             async for message in query(prompt= CLAUDE_DEF_PROMPT,options=options):
                     print(message)
 
-claude_agent = Claude_Agent()
 
-asyncio.run(claude_agent.claude_extracts_docs("barclays"))   
-asyncio.run(claude_agent.claude_extracts_docs("wise"))   
-asyncio.run(claude_agent.claude_extracts_docs("monzo"))   

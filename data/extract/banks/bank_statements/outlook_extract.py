@@ -18,20 +18,24 @@ class Outlook:
         
         save_dir = Path(__file__).parent
         statement_folder = outlook.Folders[target_account].Folders["Statements"]
+        count_files = [ attachment for msg in statement_folder.Items for attachment in msg.Attachments if attachment.FileName.lower().endswith(".pdf")]
         
         for msg in statement_folder.Items:
-            if msg.Class == 43 and msg.Attachments.Count == 3:
+            if msg.Class == 43 and len(count_files) == 3:
                 for attachment in msg.Attachments:
-                    file_path = os.path.join(save_dir, attachment.FileName)
-                    attachment.SaveAsFile(file_path)
-                    print(f"Saved: {attachment.FileName}")
+                    if attachment.FileName.lower().endswith(".pdf"):
+                        file_path = os.path.join(save_dir, attachment.FileName)
+                        attachment.SaveAsFile(file_path)
+                        print(f"Saved: {attachment.FileName}")
+                    
                 return "Current month"
             
-            elif msg.Class == 43 and msg.Attachments.Count > 3:
+            elif msg.Class == 43 and len(count_files) > 3:
                 for attachment in msg.Attachments:
-                    file_path = os.path.join(save_dir, attachment.FileName)
-                    attachment.SaveAsFile(file_path)
-                    print(f"Saved: {attachment.FileName}")
+                    if attachment.FileName.lower().endswith(".pdf"):
+                        file_path = os.path.join(save_dir, attachment.FileName)
+                        attachment.SaveAsFile(file_path)
+                        print(f"Saved: {attachment.FileName}")
                 return "History"
        
 

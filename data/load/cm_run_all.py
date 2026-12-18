@@ -11,7 +11,10 @@ from dotenv import load_dotenv
 
 class LoadCurrentMonth:
     
-    def cm_df_to_sql():
+    def __init__(self):
+        pass
+    
+    def cm_df_to_sql(self):
         
         load_dotenv()
         

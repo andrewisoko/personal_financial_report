@@ -11,7 +11,10 @@ from dotenv import load_dotenv
 
 class LoadHistory:
     
-    def history_df_to_sql():
+    def __init__(self):
+        pass
+    
+    def history_df_to_sql(self):
         
         load_dotenv()
         
