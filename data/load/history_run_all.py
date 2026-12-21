@@ -115,4 +115,3 @@ class LoadHistory:
         
         print("all dataframes [HISTORY] moved into Postgres 🚀")
     
-

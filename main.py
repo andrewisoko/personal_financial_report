@@ -6,8 +6,6 @@ from data.load.history_run_all import LoadHistory
 
 
 
-
-
 def orchestra():
 
     outlook = Outlook()
