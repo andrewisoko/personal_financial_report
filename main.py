@@ -21,9 +21,9 @@ def orchestra():
     asyncio.run(agent.claude_extracts_docs("monzo"))   
     
     if statements == "Current month":
-        load_cm.cm_df_to_sql()
+        load_cm.cm_df_to_postgres()
     elif statements == "History":
-        load_history.history_df_to_sql()
+        load_history.history_df_to_postgres()
     
 
 

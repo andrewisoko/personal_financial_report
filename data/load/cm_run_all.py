@@ -14,21 +14,27 @@ class LoadCurrentMonth:
     def __init__(self):
         pass
     
-    def cm_df_to_sql(self):
+    def cm_df_to_postgres(self):
         
         load_dotenv()
         
+        ## local machine approach ##
         
-        user = os.getenv("POSTGRES_USER")
-        password = os.getenv("POSTGRES_PASSWORD")
-        host = os.getenv("POSTGRES_HOST")
-        port = os.getenv("POSTGRES_PORT")
-        db = os.getenv("POSTGRES_DB")
+        # user = os.getenv("POSTGRES_USER")
+        # password = os.getenv("POSTGRES_PASSWORD")
+        # host = os.getenv("POSTGRES_HOST")
+        # port = os.getenv("POSTGRES_PORT")
+        # db = os.getenv("POSTGRES_DB")
         
-        # Format: postgresql+psycopg2://username:password@host:port/database_name
-        engine = create_engine(
-        f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{db}"
-        )
+        # # Format: postgresql+psycopg2://username:password@host:port/database_name
+        # engine = create_engine(
+        # f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{db}"
+        # )
+        
+        ## db on serverless postgres
+        
+        engine = create_engine(os.environ["DATABASE_URL"], pool_pre_ping=True)
+            
         inspector = inspect(engine)
         
         excel_dir = Path(__file__).parent.parent / "extract"/ "excel"
