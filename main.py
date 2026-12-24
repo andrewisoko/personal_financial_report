@@ -14,7 +14,7 @@ def orchestra():
     agent = Claude_Agent()
     
     
-    statements = outlook.get_statements()
+    statements = outlook.mic_api_get_statements()
   
     asyncio.run(agent.claude_extracts_docs("barclays"))   
     asyncio.run(agent.claude_extracts_docs("wise"))   
