@@ -30,7 +30,7 @@ class Claude_Agent:
                     You are working inside the project directory.
 
                     INPUT DIRECTORY:
-                    data/banks_doc_to_excel/banks/bank_statements
+                    data/banks_doc_to_excel/banks/bank_statements/pdfs
 
                     OUTPUT DIRECTORY:
                     data/banks_doc_to_excel/extract/{bank_name}_excel/

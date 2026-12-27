@@ -1,20 +1,21 @@
 import asyncio
-from data.extract.banks.bank_statements.outlook_extract import Outlook
+from data.extract.banks.bank_statements.gmail_extract import Gmail
 from data.extract.banks.claude_extract import Claude_Agent
 from data.load.cm_run_all import LoadCurrentMonth
 from data.load.history_run_all import LoadHistory
+from dotenv import find_dotenv, load_dotenv
 
-
+load_dotenv(find_dotenv())  # finds .env in this folder or any parent folder
 
 def orchestra():
 
-    outlook = Outlook()
+    gmail = Gmail()
     load_cm = LoadCurrentMonth()
     load_history = LoadHistory()
     agent = Claude_Agent()
     
     
-    statements = outlook.mic_api_get_statements()
+    statements = gmail.get_statements()
   
     asyncio.run(agent.claude_extracts_docs("barclays"))   
     asyncio.run(agent.claude_extracts_docs("wise"))   
@@ -29,3 +30,5 @@ def orchestra():
 
 if __name__ == "__main__":
     orchestra()
+    
+    
