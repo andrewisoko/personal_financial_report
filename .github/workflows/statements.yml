@@ -16,11 +16,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install python-dotenv
+      - run: pip install -r requirements.txt
  
-      - name: Fetch statements
+      - name: Run pipeline
         env:
           EMAIL: ${{ secrets.EMAIL }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-        run: python data/extract/banks/bank_statements/outlook_extract.py
- 
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python main.py

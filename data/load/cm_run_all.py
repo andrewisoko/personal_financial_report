@@ -69,6 +69,7 @@ class LoadCurrentMonth:
             
             first_date_id = pd.read_sql("SELECT * FROM public.transaction_facts ORDER BY date_id LIMIT 1;", con=engine).iloc[0,9] 
             if not current_month_transactions.iloc[0, 9] == first_date_id:
+        
                 current_month_transactions.to_sql(
                 name='transaction_facts',
                 con=engine,

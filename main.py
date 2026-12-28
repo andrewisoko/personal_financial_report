@@ -16,6 +16,9 @@ def orchestra():
     
     
     statements = gmail.get_statements()
+    if statements == "No statement submitted":
+        print(statements)
+        return
   
     asyncio.run(agent.claude_extracts_docs("barclays"))   
     asyncio.run(agent.claude_extracts_docs("wise"))   

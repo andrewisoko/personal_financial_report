@@ -71,4 +71,3 @@ class Gmail:
         return "Current month" if len(pdfs) == 3 else "History"
 
 
-print(Gmail().get_statements())
