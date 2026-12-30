@@ -1,3 +1,6 @@
+"""local-only app version 1.0"""
+
+
 import asyncio
 from data.extract.banks.bank_statements.gmail_extract import Gmail
 from data.extract.banks.claude_extract import Claude_Agent

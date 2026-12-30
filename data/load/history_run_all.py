@@ -18,23 +18,23 @@ class LoadHistory:
         
         load_dotenv()
         
-        ## local machine approach
+        ## 1. local machine approach
         
-        # user = os.getenv("POSTGRES_USER")
-        # password = os.getenv("POSTGRES_PASSWORD")
-        # host = os.getenv("POSTGRES_HOST")
-        # port = os.getenv("POSTGRES_PORT")
-        # db = os.getenv("POSTGRES_DB")
+        user = os.getenv("POSTGRES_USER")
+        password = os.getenv("POSTGRES_PASSWORD")
+        host = os.getenv("POSTGRES_HOST")
+        port = os.getenv("POSTGRES_PORT")
+        db = os.getenv("POSTGRES_DB")
         
-        # # Format: postgresql+psycopg2://username:password@host:port/database_name
-        # engine = create_engine(
-        # f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{db}"
-        # )
+        # Format: postgresql+psycopg2://username:password@host:port/database_name
+        engine = create_engine(
+        f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{db}"
+        )
         
          
-        ## db on serverless postgres
+        ## 2. db on serverless postgres
         
-        engine = create_engine(os.environ["DATABASE_URL"], pool_pre_ping=True)
+        # engine = create_engine(os.environ["DATABASE_URL"], pool_pre_ping=True)
                     
         inspector = inspect(engine)
         
